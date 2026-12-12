@@ -33,10 +33,11 @@ Notes:
 - The Services and Case Studies tabs progressively enhance from server-rendered content to live client-side explorers backed by `/api/services` and `/api/projects`.
 
 Validation:
-- The dark/light theme, tab navigation, content explorers, and contact form work without a JavaScript bundler or additional frontend dependencies.
+- The dark/light theme, tab navigation, content explorers, challenge-based solution finder, and contact form work without a JavaScript bundler or additional frontend dependencies.
+- The solution finder links a selected challenge to a matching service and can carry that selection into the contact form.
 
 Modernization summary and known issues:
-- Design/UX: responsive dark/light themes, animated particle background, tabbed explorers, accessible skip link and focus handling.
+- Design/UX: responsive dark/light themes, animated particle background, tabbed explorers, an interactive solution finder, accessible skip link and focus handling.
 - Security: strict security headers/CSP and validated contact form input (see `backend/app.py`).
 - SEO: canonical, Open Graph/Twitter metadata and JSON-LD in `frontend/templates/index.html`.
 - Testing: `pytest`, `black`, `isort`, `flake8`, `mypy` all pass.

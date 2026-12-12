@@ -15,6 +15,7 @@ document.addEventListener("DOMContentLoaded", function () {
   setupHeroParallax(prefersReducedMotion);
   setupTypedHero(prefersReducedMotion);
   setupAnimatedMetrics(prefersReducedMotion);
+  setupSolutionFinder(prefersReducedMotion);
   setupDynamicSections(prefersReducedMotion);
 
   if (form) {
@@ -532,6 +533,66 @@ function setupTypedHero() {
   const typedText = document.querySelector("[data-typed-text]");
   if (!typedText) return;
   typedText.textContent = "Trustworthy intelligence. Built for impact.";
+}
+
+function setupSolutionFinder(prefersReducedMotion) {
+  const options = Array.from(document.querySelectorAll(".challenge-option[data-service-id]"));
+  const title = document.getElementById("recommendation-title");
+  const description = document.getElementById("recommendation-description");
+  const exploreButton = document.getElementById("recommendation-explore");
+  const contactButton = document.getElementById("recommendation-contact");
+  if (!options.length || !title || !description || !exploreButton || !contactButton) return;
+
+  let selectedService = null;
+  options.forEach((option) => {
+    option.addEventListener("click", () => {
+      const serviceId = option.dataset.serviceId;
+      const serviceCard = serviceId && document.getElementById(serviceId);
+      const serviceTitle = serviceCard && serviceCard.querySelector("h3");
+      if (!serviceTitle) return;
+
+      selectedService = {
+        id: serviceId,
+        title: serviceTitle.textContent.trim(),
+        recommendation: option.dataset.recommendation || serviceTitle.textContent.trim(),
+      };
+      options.forEach((item) => {
+        const isSelected = item === option;
+        item.classList.toggle("selected", isSelected);
+        item.setAttribute("aria-pressed", String(isSelected));
+      });
+      title.textContent = selectedService.title;
+      description.textContent = selectedService.recommendation;
+      exploreButton.hidden = false;
+      contactButton.hidden = false;
+    });
+  });
+
+  exploreButton.addEventListener("click", () => {
+    if (!selectedService) return;
+    const servicesTab = document.getElementById("services-tab-button");
+    if (!servicesTab || !document.getElementById(selectedService.id)) return;
+    const serviceId = selectedService.id;
+    servicesTab.click();
+    window.requestAnimationFrame(() => {
+      const serviceCard = document.getElementById(serviceId);
+      if (!serviceCard) return;
+      serviceCard.scrollIntoView({
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+        block: "center",
+      });
+    });
+  });
+
+  contactButton.addEventListener("click", () => {
+    if (!selectedService) return;
+    const interestField = document.querySelector('#contact-form [name="interest"]');
+    const contactTab = document.getElementById("contact-tab-button");
+    if (!contactTab || !interestField) return;
+    interestField.value = selectedService.title;
+    contactTab.click();
+    window.requestAnimationFrame(() => interestField.focus());
+  });
 }
 
 function setupAnimatedMetrics(prefersReducedMotion) {

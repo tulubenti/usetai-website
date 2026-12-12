@@ -1769,3 +1769,173 @@ html.light .project-card {
     padding-left: 0.65rem;
   }
 }
+
+.solution-finder {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 1.25rem 2rem;
+  margin-top: 2.5rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid rgba(131, 211, 195, 0.2);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(700px 260px at 0% 0%, rgba(82, 183, 165, 0.1), transparent 70%),
+    var(--bg-surface);
+}
+
+.solution-finder-intro {
+  align-self: center;
+}
+
+.solution-finder-intro .eyebrow,
+.recommendation-label {
+  margin: 0 0 0.5rem;
+  color: var(--accent-secondary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.solution-finder-intro h3 {
+  margin: 0 0 0.6rem;
+  color: var(--text-primary);
+  font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+}
+
+.solution-finder-intro p:last-child {
+  max-width: 32rem;
+  margin: 0;
+  color: var(--text-tertiary);
+}
+
+.challenge-options {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.challenge-option {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--text-secondary);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background var(--transition-fast), transform var(--transition-fast);
+}
+
+.challenge-option:hover,
+.challenge-option.selected {
+  border-color: rgba(131, 211, 195, 0.45);
+  background: rgba(82, 183, 165, 0.1);
+  transform: translateY(-2px);
+}
+
+.challenge-option:focus-visible {
+  outline: 3px solid var(--accent-primary);
+  outline-offset: 3px;
+}
+
+.challenge-option strong,
+.challenge-option small {
+  display: block;
+}
+
+.challenge-option strong {
+  color: var(--text-primary);
+  font-size: 0.98rem;
+}
+
+.challenge-option small {
+  margin-top: 0.25rem;
+  color: var(--text-tertiary);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.challenge-icon {
+  display: grid;
+  width: 2.5rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 0.75rem;
+  background: rgba(82, 183, 165, 0.12);
+  color: var(--accent-secondary);
+  font-size: 1.2rem;
+}
+
+.challenge-arrow {
+  color: var(--accent-secondary);
+  font-size: 1.1rem;
+}
+
+.solution-recommendation {
+  grid-column: 1 / -1;
+  min-height: 9rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid rgba(131, 211, 195, 0.16);
+  border-radius: var(--radius-lg);
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.solution-recommendation h4 {
+  margin: 0 0 0.35rem;
+  color: var(--text-primary);
+  font-size: 1.15rem;
+}
+
+.solution-recommendation > p:not(.recommendation-label) {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.recommendation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.solution-recommendation [hidden] {
+  display: none;
+}
+
+html.light .solution-finder {
+  border-color: rgba(0, 139, 104, 0.2);
+  background:
+    radial-gradient(700px 260px at 0% 0%, rgba(0, 139, 104, 0.07), transparent 70%),
+    rgba(255, 255, 255, 0.7);
+}
+
+html.light .challenge-option {
+  border-color: rgba(26, 31, 53, 0.1);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+html.light .challenge-option:hover,
+html.light .challenge-option.selected {
+  border-color: rgba(0, 139, 104, 0.38);
+  background: rgba(0, 139, 104, 0.08);
+}
+
+html.light .solution-recommendation {
+  border-color: rgba(0, 139, 104, 0.16);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+@media (max-width: 700px) {
+  .solution-finder {
+    grid-template-columns: 1fr;
+  }
+
+  .solution-recommendation {
+    grid-column: auto;
+  }
+}
